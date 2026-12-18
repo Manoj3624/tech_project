@@ -16,11 +16,11 @@
       size: '320 sq. ft.',
       pricePlaceholder: '₹ 3,200 / night',
       sampleEstimate: '₹ 3,200 / night',
-      image: '/src/assets/images/room_standard_serene_1797058623481.jpg',
+      image: 'src/assets/images/room_standard_serene_1797058623481.jpg',
       gallery: [
-        '/src/assets/images/room_standard_serene_1797058623481.jpg',
-        '/src/assets/images/about_hotel_courtyard_1797058621562.jpg',
-        '/src/assets/images/dining_udupi_restaurant_1797058622453.jpg'
+        'src/assets/images/room_standard_serene_1797058623481.jpg',
+        'src/assets/images/about_hotel_courtyard_1797058621562.jpg',
+        'src/assets/images/dining_udupi_restaurant_1797058622453.jpg'
       ],
       description:
         'A serene, thoughtfully proportioned sanctuary crafted with natural lime-wash walls, handcrafted teakwood joinery, and soft cotton linens for restful stays.',
@@ -48,11 +48,11 @@
       size: '440 sq. ft.',
       pricePlaceholder: '₹ 4,800 / night',
       sampleEstimate: '₹ 4,800 / night',
-      image: '/src/assets/images/room_deluxe_garden_1797058623869.jpg',
+      image: 'src/assets/images/room_deluxe_garden_1797058623869.jpg',
       gallery: [
-        '/src/assets/images/room_deluxe_garden_1797058623869.jpg',
-        '/src/assets/images/hero_udupi_resort_1797058621451.jpg',
-        '/src/assets/images/about_hotel_courtyard_1797058621562.jpg'
+        'src/assets/images/room_deluxe_garden_1797058623869.jpg',
+        'src/assets/images/hero_udupi_resort_1797058621451.jpg',
+        'src/assets/images/about_hotel_courtyard_1797058621562.jpg'
       ],
       description:
         'Opening onto a private verandah overlooking coconut palms, the Deluxe Room pairs coastal breezes with generous indoor seating and artisanal wood detailing.',
@@ -80,11 +80,11 @@
       size: '680 sq. ft.',
       pricePlaceholder: '₹ 7,500 / night',
       sampleEstimate: '₹ 7,500 / night',
-      image: '/src/assets/images/room_heritage_suite_1797058622898.jpg',
+      image: 'src/assets/images/room_heritage_suite_1797058622898.jpg',
       gallery: [
-        '/src/assets/images/room_heritage_suite_1797058622898.jpg',
-        '/src/assets/images/hero_udupi_resort_1797058621451.jpg',
-        '/src/assets/images/dining_udupi_restaurant_1797058622453.jpg'
+        'src/assets/images/room_heritage_suite_1797058622898.jpg',
+        'src/assets/images/hero_udupi_resort_1797058621451.jpg',
+        'src/assets/images/dining_udupi_restaurant_1797058622453.jpg'
       ],
       description:
         'Our signature residence featuring an arched courtyard view, separate living salon with travertine coffee table, and bespoke coastal Indian hospitality touches.',
