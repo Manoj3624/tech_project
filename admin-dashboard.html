@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard UI — Udupi Upahara</title>
+    <meta name="description" content="Administrator management dashboard UI for Udupi Upahara hotel categories, rooms, staff, and reports." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <div id="uuSidebarBackdrop" class="uu-sidebar-backdrop"></div>
+
+    <div class="uu-dash-shell">
+      <!-- Admin Sidebar Navigation -->
+      <aside id="uuDashSidebar" class="uu-dash-sidebar" aria-label="Administrator Navigation">
+        <div class="uu-dash-sidebar-header">
+          <a href="index.html" class="uu-brand text-white">
+            <span class="uu-brand-mark" aria-hidden="true">UU</span>
+            <span class="fs-5">Udupi Upahara</span>
+          </a>
+          <button id="uuSidebarClose" type="button" class="btn btn-sm text-white d-lg-none" aria-label="Close sidebar">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <nav class="uu-dash-nav">
+          <button type="button" class="uu-dash-nav-btn active" data-dash-target="adminOverview" data-dash-title="Executive Overview">
+            <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="adminCategories" data-dash-title="Room Categories">
+            <i class="bi bi-layers"></i><span>Room Categories</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="adminManageRooms" data-dash-title="Manage Rooms">
+            <i class="bi bi-door-open"></i><span>Manage Rooms</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="adminReservations" data-dash-title="All Reservations">
+            <i class="bi bi-calendar2-week"></i><span>Reservations</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="adminPayments" data-dash-title="Payments &amp; Invoices">
+            <i class="bi bi-credit-card"></i><span>Payments</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="adminStaff" data-dash-title="Staff Management">
+            <i class="bi bi-person-badge"></i><span>Staff Management</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="adminMaintenance" data-dash-title="Room Maintenance">
+            <i class="bi bi-tools"></i><span>Room Maintenance</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="adminReports" data-dash-title="Reports &amp; Analytics">
+            <i class="bi bi-bar-chart"></i><span>Reports</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="adminSettings" data-dash-title="Property Settings">
+            <i class="bi bi-gear"></i><span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="p-3 border-top border-white border-opacity-10">
+          <a href="admin-login.html" class="uu-dash-nav-btn text-decoration-none">
+            <i class="bi bi-box-arrow-left"></i><span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Admin Content -->
+      <div class="uu-dash-main">
+        <header class="uu-dash-topbar">
+          <div class="d-flex align-items-center gap-3">
+            <button id="uuSidebarToggle" type="button" class="btn btn-uu-outline btn-sm d-lg-none" aria-label="Open menu">
+              <i class="bi bi-list fs-5"></i>
+            </button>
+            <div>
+              <div class="small text-muted">Administrator Console &middot; UI Prototype</div>
+              <h1 id="uuDashViewTitle" class="h5 mb-0">Executive Overview</h1>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <button type="button" class="btn btn-uu-primary btn-sm" data-bs-toggle="modal" data-bs-target="#uuRoomFormModal">
+              <i class="bi bi-plus-lg"></i>
+              <span class="d-none d-sm-inline">Add Room UI</span>
+            </button>
+            <a href="index.html" class="btn btn-uu-outline btn-sm">Public Site</a>
+          </div>
+        </header>
+
+        <main class="uu-dash-content">
+          <!-- VIEW 1: Dashboard Overview -->
+          <section id="adminOverview" class="uu-dash-view active">
+            <div class="row g-3 mb-4">
+              <div class="col-sm-6 col-xl-3">
+                <div class="uu-kpi-card">
+                  <div class="uu-kpi-label">Recorded Revenue</div>
+                  <div id="adminKpiRevenue" class="uu-kpi-value">₹ 0</div>
+                  <div class="uu-kpi-note">Confirmed + Checked-In stays</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="uu-kpi-card">
+                  <div class="uu-kpi-label">Live Occupancy (10 Rooms)</div>
+                  <div id="adminKpiOccupancy" class="uu-kpi-value">0%</div>
+                  <div id="adminKpiOccupancyNote" class="uu-kpi-note">0 / 10 occupied right now</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="uu-kpi-card">
+                  <div class="uu-kpi-label">Total Inventory</div>
+                  <div id="adminKpiRoomTotal" class="uu-kpi-value">10</div>
+                  <div class="uu-kpi-note">4 Standard · 4 Deluxe · 2 Suite</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-xl-3">
+                <div class="uu-kpi-card">
+                  <div class="uu-kpi-label">Active Bookings</div>
+                  <div id="adminKpiBookings" class="uu-kpi-value">0</div>
+                  <div class="uu-kpi-note">Confirmed &amp; in-house</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+              <div class="col-lg-8">
+                <div class="uu-dash-panel h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h6 mb-0">Revenue &amp; Reservation Volume (Visual Placeholder)</h2>
+                    <span class="small text-muted">6-Month Chart Layout</span>
+                  </div>
+                  <div class="uu-chart-bar-wrap">
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar" style="height: 38%;"></div>
+                      <span class="small text-muted">Jul</span>
+                    </div>
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar is-accent" style="height: 52%;"></div>
+                      <span class="small text-muted">Aug</span>
+                    </div>
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar" style="height: 46%;"></div>
+                      <span class="small text-muted">Sep</span>
+                    </div>
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar is-accent" style="height: 68%;"></div>
+                      <span class="small text-muted">Oct</span>
+                    </div>
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar is-gold" style="height: 82%;"></div>
+                      <span class="small text-muted">Nov</span>
+                    </div>
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar is-gold" style="height: 92%;"></div>
+                      <span class="small text-muted">Dec</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="uu-dash-panel h-100">
+                  <h2 class="h6 mb-3">10-Room Category Distribution</h2>
+                  <div class="d-grid gap-3 small">
+                    <div>
+                      <div class="d-flex justify-content-between mb-1">
+                        <span>Standard Room</span>
+                        <span class="tabular-nums text-muted">4 Rooms (40%)</span>
+                      </div>
+                      <div class="progress" style="height: 8px;">
+                        <div class="progress-bar" style="width: 40%; background-color: var(--uu-forest);"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="d-flex justify-content-between mb-1">
+                        <span>Deluxe Room</span>
+                        <span class="tabular-nums text-muted">4 Rooms (40%)</span>
+                      </div>
+                      <div class="progress" style="height: 8px;">
+                        <div class="progress-bar" style="width: 40%; background-color: var(--uu-gold);"></div>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="d-flex justify-content-between mb-1">
+                        <span>Suite Room</span>
+                        <span class="tabular-nums text-muted">2 Rooms (20%)</span>
+                      </div>
+                      <div class="progress" style="height: 8px;">
+                        <div class="progress-bar" style="width: 20%; background-color: var(--uu-forest-soft);"></div>
+                      </div>
+                    </div>
+                    <div class="pt-2 uu-hairline-top d-grid gap-2">
+                      <button type="button" id="uuSimFullHotelBtn" class="btn btn-uu-outline btn-sm">Simulate All 10 Rooms Booked</button>
+                      <button type="button" id="uuResetDemoBtn" class="btn btn-uu-outline btn-sm">Reset 10-Room Demo Data</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Booking Management Table Empty State -->
+            <div class="uu-dash-panel">
+              <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                <h2 class="h6 mb-0">Recent Booking Management</h2>
+                <div class="d-flex gap-2">
+                  <input type="text" class="form-control form-control-sm" placeholder="Search booking ID..." aria-label="Search bookings" />
+                  <select class="form-select form-select-sm" aria-label="Filter category">
+                    <option>All Categories</option>
+                    <option>Standard</option>
+                    <option>Deluxe</option>
+                    <option>Suite</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table uu-dash-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Booking ID</th>
+                      <th>Guest</th>
+                      <th>Category</th>
+                      <th>Dates</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminBookingsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: Room Categories -->
+          <section id="adminCategories" class="uu-dash-view">
+            <div class="row g-4">
+              <div class="col-md-4">
+                <div class="uu-dash-panel h-100">
+                  <h2 class="h5 mb-1">Standard Room</h2>
+                  <div class="small text-muted mb-3">Max 2 Guests &middot; 1 Queen Bed</div>
+                  <div class="small text-muted mb-3">Tariff Placeholder: ₹ —,——— / night</div>
+                  <button type="button" class="btn btn-uu-outline btn-sm" data-uu-demo-action="Category editing connects in Phase 2.">Edit Category UI</button>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="uu-dash-panel h-100">
+                  <h2 class="h5 mb-1">Deluxe Room</h2>
+                  <div class="small text-muted mb-3">Max 3 Guests &middot; 1 King Bed</div>
+                  <div class="small text-muted mb-3">Tariff Placeholder: ₹ —,——— / night</div>
+                  <button type="button" class="btn btn-uu-outline btn-sm" data-uu-demo-action="Category editing connects in Phase 2.">Edit Category UI</button>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="uu-dash-panel h-100">
+                  <h2 class="h5 mb-1">Suite Room</h2>
+                  <div class="small text-muted mb-3">Max 4 Guests &middot; King + Salon</div>
+                  <div class="small text-muted mb-3">Tariff Placeholder: ₹ —,——— / night</div>
+                  <button type="button" class="btn btn-uu-outline btn-sm" data-uu-demo-action="Category editing connects in Phase 2.">Edit Category UI</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 3: Manage Rooms -->
+          <section id="adminManageRooms" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                <h2 class="h6 mb-0">Room Inventory Management</h2>
+                <button type="button" class="btn btn-uu-primary btn-sm" data-bs-toggle="modal" data-bs-target="#uuRoomFormModal">
+                  <i class="bi bi-plus-lg"></i> Add / Edit Room
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="table uu-dash-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Room No.</th>
+                      <th>Category</th>
+                      <th>Floor / Wing</th>
+                      <th>Tariff Placeholder</th>
+                      <th>Status</th>
+                      <th class="text-end">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminRoomsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 4: Reservations -->
+          <section id="adminReservations" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <h2 class="h6 mb-3">Reservation Records</h2>
+              <div class="uu-empty-state">
+                <div class="uu-empty-icon"><i class="bi bi-calendar2-week"></i></div>
+                <h3 class="h5 mb-2">No Reservations Available</h3>
+                <p class="small text-muted mb-0">Reservation management filters and allocation overrides will connect in Phase 2.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 5: Payments -->
+          <section id="adminPayments" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <h2 class="h6 mb-3">Payment Ledger &amp; Invoices</h2>
+              <div class="uu-empty-state">
+                <div class="uu-empty-icon"><i class="bi bi-credit-card"></i></div>
+                <h3 class="h5 mb-2">No Payment Transactions Logged</h3>
+                <p class="small text-muted mb-3">UPI, card, and net-banking settlement logs will appear here once live.</p>
+                <a href="invoice.html" class="btn btn-uu-outline btn-sm">Inspect Invoice Template</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 6: Staff Management -->
+          <section id="adminStaff" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 mb-0">Staff Accounts &amp; Roles</h2>
+                <button type="button" class="btn btn-uu-outline btn-sm" data-uu-demo-action="Staff provisioning is configured in Phase 2.">
+                  <i class="bi bi-person-plus"></i> Add Staff UI
+                </button>
+              </div>
+              <div class="uu-empty-state">
+                <div class="uu-empty-icon"><i class="bi bi-person-badge"></i></div>
+                <h3 class="h5 mb-2">No Staff Accounts Connected</h3>
+                <p class="small text-muted mb-0">Front-desk reception and housekeeping staff directory loads from backend authentication.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 7: Room Maintenance -->
+          <section id="adminMaintenance" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <h2 class="h6 mb-3">Room Maintenance Schedule</h2>
+              <div class="uu-empty-state">
+                <div class="uu-empty-icon"><i class="bi bi-tools"></i></div>
+                <h3 class="h5 mb-2">No Maintenance Tickets</h3>
+                <p class="small text-muted mb-0">Scheduled repairs and out-of-service room holds appear here.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 8: Reports -->
+          <section id="adminReports" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <h2 class="h6 mb-3">Occupancy &amp; Revenue Reports (Placeholder)</h2>
+              <p class="small text-muted mb-4">Exportable monthly GST, occupancy, and room category reports will be generated from database records in Phase 2.</p>
+              <button type="button" class="btn btn-uu-outline btn-sm" data-uu-demo-action="Report export requires live backend data.">
+                <i class="bi bi-download"></i> Export Summary (Demo)
+              </button>
+            </div>
+          </section>
+
+          <!-- VIEW 9: Settings -->
+          <section id="adminSettings" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <h2 class="h6 mb-3">Property &amp; Tax Settings UI</h2>
+              <div class="row g-3" style="max-width: 640px;">
+                <div class="col-md-6">
+                  <label for="settingHotelName" class="uu-field-label">Property Name</label>
+                  <input type="text" id="settingHotelName" class="form-control uu-input" value="Udupi Upahara" />
+                </div>
+                <div class="col-md-6">
+                  <label for="settingCheckInTime" class="uu-field-label">Default Check-In Time</label>
+                  <input type="text" id="settingCheckInTime" class="form-control uu-input" value="1:00 PM" />
+                </div>
+                <div class="col-12">
+                  <button type="button" class="btn btn-uu-primary btn-sm" data-uu-demo-action="Settings saved visually (UI prototype only).">Save Settings UI</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Add / Edit Room Modal UI -->
+    <div class="modal fade" id="uuRoomFormModal" tabindex="-1" aria-labelledby="uuRoomModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0">
+          <div class="modal-header">
+            <h5 id="uuRoomModalTitle" class="modal-title font-display">Add / Edit Room (UI Prototype)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="uuRoomModalForm" class="needs-validation" novalidate>
+            <div class="modal-body p-4">
+              <div class="mb-3">
+                <label for="modalRoomNumber" class="uu-field-label">Room Number</label>
+                <input type="text" id="modalRoomNumber" class="form-control uu-input font-mono-code" placeholder="e.g. 104" required />
+                <div class="invalid-feedback">Please provide a room number.</div>
+              </div>
+              <div class="mb-3">
+                <label for="modalRoomCategory" class="uu-field-label">Room Category</label>
+                <select id="modalRoomCategory" class="form-select uu-input" required>
+                  <option value="">Choose category...</option>
+                  <option>Standard Room</option>
+                  <option>Deluxe Room</option>
+                  <option>Suite Room</option>
+                </select>
+                <div class="invalid-feedback">Please choose a category.</div>
+              </div>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label for="modalRoomFloor" class="uu-field-label">Wing / Floor</label>
+                  <input type="text" id="modalRoomFloor" class="form-control uu-input" placeholder="Courtyard Floor 1" />
+                </div>
+                <div class="col-6">
+                  <label for="modalRoomStatus" class="uu-field-label">Initial Status</label>
+                  <select id="modalRoomStatus" class="form-select uu-input">
+                    <option>Available</option>
+                    <option>Maintenance</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-uu-outline btn-sm" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-uu-primary btn-sm">Validate Form UI</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="/js/main.js"></script>
+    <script defer src="/js/hotel-store.js"></script>
+    <script defer src="/js/dashboard.js"></script>
+  </body>
+</html>

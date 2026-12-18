@@ -1,0 +1,8 @@
+{
+  "name": "Udupi Upahara — Hotel Reservation & Room Allocation System",
+  "description": "Premium hospitality website and room allocation frontend UI for Udupi Upahara, featuring serene coastal Indian luxury design, room showcase, booking flow, invoice layout, and staff/admin dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

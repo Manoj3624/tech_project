@@ -1,0 +1,90 @@
+/* ==========================================================================
+   UDUPI UPHARA — RESPONSIVE REFINEMENTS
+   ========================================================================== */
+
+@media (max-width: 1199.98px) {
+  .uu-nav-link {
+    font-size: 0.82rem;
+    padding: 0.4rem 0.45rem !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .uu-section {
+    padding: 4rem 0;
+  }
+
+  .uu-hero {
+    min-height: 76vh;
+    padding: 6.5rem 0 5rem;
+  }
+
+  .uu-booking-bar-wrap {
+    margin-top: -2rem;
+  }
+
+  .uu-navbar .navbar-collapse {
+    background-color: var(--uu-white);
+    border: 1px solid var(--uu-border);
+    border-radius: var(--uu-radius-md);
+    padding: 1rem 1.25rem;
+    margin-top: 0.75rem;
+    box-shadow: var(--uu-shadow-elevated);
+  }
+
+  .uu-navbar-transparent .navbar-collapse .uu-nav-link {
+    color: var(--uu-charcoal);
+    padding: 0.6rem 0 !important;
+  }
+
+  .uu-navbar-transparent .navbar-collapse .uu-nav-link:hover,
+  .uu-navbar-transparent .navbar-collapse .uu-nav-link.active {
+    color: var(--uu-forest);
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Respect 15% mobile sticky cap */
+  .uu-navbar {
+    padding: 0.6rem 0;
+  }
+
+  .uu-brand {
+    font-size: 1.18rem;
+  }
+
+  .uu-hero {
+    min-height: auto;
+    padding: 6rem 0 3.5rem;
+  }
+
+  .uu-booking-bar-wrap {
+    margin-top: 1.25rem;
+  }
+
+  .uu-booking-bar {
+    padding: 1.15rem;
+  }
+
+  .uu-section {
+    padding: 3.25rem 0;
+  }
+
+  .uu-page-header {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .uu-filter-bar {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .uu-toast-container {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+}

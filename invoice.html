@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stay Invoice — Udupi Upahara</title>
+    <meta name="description" content="Print-ready reservation invoice template for Udupi Upahara Hospitality." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/print.css" />
+  </head>
+  <body class="uu-bg-cream">
+    <nav class="navbar navbar-expand-lg sticky-top uu-navbar uu-navbar-solid no-print" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="navbar-brand uu-brand" href="index.html">
+          <span class="uu-brand-mark" aria-hidden="true">UU</span>
+          <span>Udupi Upahara</span>
+        </a>
+        <div class="d-flex align-items-center gap-2 ms-auto">
+          <a href="track-booking.html" class="btn btn-uu-outline btn-sm">Track Booking</a>
+          <button type="button" class="btn btn-uu-primary btn-sm" onclick="window.print()">
+            <i class="bi bi-printer"></i>
+            <span>Print Invoice</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="uu-section">
+      <div class="container">
+        <div class="mx-auto uu-surface p-4 p-md-5 uu-invoice-sheet" style="max-width: 880px;">
+          <!-- Invoice Top Header -->
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-4 pb-4 mb-4 uu-hairline-bottom">
+            <div>
+              <div class="uu-brand mb-2">
+                <span class="uu-brand-mark" aria-hidden="true">UU</span>
+                <span>Udupi Upahara</span>
+              </div>
+              <div class="small text-muted">
+                Coastal Heritage Road, Udupi &ndash; 576101, Karnataka<br />
+                GSTIN Placeholder: 29AAAAA0000A1Z5<br />
+                reservations@udupiupahara.example &middot; +91 820 000 0000
+              </div>
+            </div>
+
+            <div class="text-md-end">
+              <div class="uu-kicker mb-1">Tax Invoice</div>
+              <div id="invInvoiceId" class="font-mono-code fs-5 fw-semibold text-dark">INV-UU-2026-0000</div>
+              <div class="small text-muted mt-1">Booking ID: <span id="invBookingId" class="font-mono-code text-dark">BK-UU-0000</span></div>
+              <div class="mt-2">
+                <span id="invPaymentBadge" class="uu-status uu-status-success">
+                  <i class="bi bi-check-circle"></i>
+                  <span>Payment Status: Paid</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guest & Stay Metadata -->
+          <div class="row g-4 mb-4 pb-4 uu-hairline-bottom">
+            <div class="col-md-6">
+              <div class="uu-field-label">Billed To</div>
+              <div id="invGuestName" class="fw-semibold">—</div>
+              <div class="small text-muted">
+                Email: <span id="invGuestEmail">—</span><br />
+                Mobile: <span id="invGuestMobile">—</span><br />
+                Notes: <span id="invGuestNotes">—</span>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="uu-field-label">Reservation &amp; Room Details</div>
+              <div class="d-grid gap-1 small">
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Room Category:</span>
+                  <span id="invCategory" class="fw-medium">—</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Allocated Room(s):</span>
+                  <span id="invRooms" class="font-mono-code fw-medium">—</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Check-in:</span>
+                  <span id="invCheckIn" class="tabular-nums">—</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Check-out:</span>
+                  <span id="invCheckOut" class="tabular-nums">—</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Duration &amp; Extra Beds:</span>
+                  <span id="invNightsBeds" class="tabular-nums">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price Breakdown Table -->
+          <div class="table-responsive mb-4">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr class="small text-muted" style="background-color: var(--uu-cream-alt);">
+                  <th>Description</th>
+                  <th class="text-center">Nights / Qty</th>
+                  <th class="text-end">Rate Placeholder</th>
+                  <th class="text-end">Amount</th>
+                </tr>
+              </thead>
+              <tbody class="small">
+                <tr>
+                  <td>
+                    <div id="invRoomChargeTitle" class="fw-medium">Room Accommodation Charges</div>
+                    <div id="invRoomChargeSub" class="text-muted">Selected room category nightly tariff</div>
+                  </td>
+                  <td id="invRoomQty" class="text-center tabular-nums">—</td>
+                  <td id="invRoomRate" class="text-end tabular-nums">₹ 0</td>
+                  <td id="invRoomAmount" class="text-end tabular-nums">₹ 0</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="fw-medium">Extra Bed Charges</div>
+                    <div class="text-muted">Additional guest cot / mattress allocation</div>
+                  </td>
+                  <td id="invBedQty" class="text-center tabular-nums">0</td>
+                  <td id="invBedRate" class="text-end tabular-nums">₹ 0</td>
+                  <td id="invBedAmount" class="text-end tabular-nums">₹ 0</td>
+                </tr>
+                <tr>
+                  <td colspan="3" class="text-end text-muted">Subtotal</td>
+                  <td id="invSubtotal" class="text-end tabular-nums">₹ 0</td>
+                </tr>
+                <tr>
+                  <td colspan="3" class="text-end text-muted">CGST (6%)</td>
+                  <td id="invCgst" class="text-end tabular-nums">₹ 0</td>
+                </tr>
+                <tr>
+                  <td colspan="3" class="text-end text-muted">SGST (6%)</td>
+                  <td id="invSgst" class="text-end tabular-nums">₹ 0</td>
+                </tr>
+                <tr class="fs-6 fw-semibold" style="background-color: var(--uu-cream-alt);">
+                  <td colspan="3" class="text-end">Total Amount</td>
+                  <td id="invTotal" class="text-end text-success tabular-nums">₹ 0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Footer Notes -->
+          <div class="row g-3 align-items-center pt-3 uu-hairline-top small text-muted">
+            <div class="col-md-8">
+              <div class="fw-medium text-dark mb-1">Hospitality Invoice Notes</div>
+              <p class="mb-0">
+                This is a Phase 1 UI template invoice. Final invoice totals, GST breakdown, and payment verification stamps will be generated dynamically upon backend integration.
+              </p>
+            </div>
+            <div class="col-md-4 text-md-end no-print">
+              <button type="button" class="btn btn-uu-primary" onclick="window.print()">
+                <i class="bi bi-printer"></i>
+                <span>Print Invoice</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="uu-footer no-print">
+      <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small">
+        <span>&copy; 2026 Udupi Upahara Hospitality. All rights reserved.</span>
+        <div class="d-flex gap-3">
+          <a href="index.html">Home</a>
+          <a href="booking.html">Booking</a>
+          <a href="track-booking.html">Track Booking</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="/js/main.js"></script>
+    <script defer src="/js/hotel-store.js"></script>
+    <script defer src="/js/booking-ui.js"></script>
+  </body>
+</html>

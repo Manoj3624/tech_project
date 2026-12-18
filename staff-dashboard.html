@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Dashboard UI — Udupi Upahara</title>
+    <meta name="description" content="Front-desk staff operations dashboard UI for Udupi Upahara reservation and room allocation." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <div id="uuSidebarBackdrop" class="uu-sidebar-backdrop"></div>
+
+    <div class="uu-dash-shell">
+      <!-- Sidebar Navigation -->
+      <aside id="uuDashSidebar" class="uu-dash-sidebar" aria-label="Staff Navigation">
+        <div class="uu-dash-sidebar-header">
+          <a href="index.html" class="uu-brand text-white">
+            <span class="uu-brand-mark" aria-hidden="true">UU</span>
+            <span class="fs-5">Udupi Upahara</span>
+          </a>
+          <button id="uuSidebarClose" type="button" class="btn btn-sm text-white d-lg-none" aria-label="Close sidebar">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <nav class="uu-dash-nav">
+          <button type="button" class="uu-dash-nav-btn active" data-dash-target="staffOverview" data-dash-title="Front-Desk Dashboard">
+            <i class="bi bi-grid"></i><span>Dashboard</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="staffReservations" data-dash-title="Reservations Queue">
+            <i class="bi bi-calendar2-check"></i><span>Reservations</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="staffAllocation" data-dash-title="Room Allocation">
+            <i class="bi bi-key"></i><span>Room Allocation</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="staffCheckIn" data-dash-title="Guest Check-In Desk">
+            <i class="bi bi-box-arrow-in-right"></i><span>Check-In</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="staffCheckOut" data-dash-title="Guest Check-Out Desk">
+            <i class="bi bi-box-arrow-right"></i><span>Check-Out</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="staffRoomStatus" data-dash-title="Room Status Matrix">
+            <i class="bi bi-door-closed"></i><span>Room Status</span>
+          </button>
+          <button type="button" class="uu-dash-nav-btn" data-dash-target="staffGuestDetails" data-dash-title="Guest Directory">
+            <i class="bi bi-people"></i><span>Guest Details</span>
+          </button>
+        </nav>
+
+        <div class="p-3 border-top border-white border-opacity-10">
+          <a href="admin-login.html" class="uu-dash-nav-btn text-decoration-none">
+            <i class="bi bi-box-arrow-left"></i><span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="uu-dash-main">
+        <header class="uu-dash-topbar">
+          <div class="d-flex align-items-center gap-3">
+            <button id="uuSidebarToggle" type="button" class="btn btn-uu-outline btn-sm d-lg-none" aria-label="Open menu">
+              <i class="bi bi-list fs-5"></i>
+            </button>
+            <div>
+              <div class="small text-muted">Staff Portal &middot; UI Prototype</div>
+              <h1 id="uuDashViewTitle" class="h5 mb-0">Front-Desk Dashboard</h1>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <a href="booking.html" class="btn btn-uu-primary btn-sm">
+              <i class="bi bi-plus-lg"></i>
+              <span class="d-none d-sm-inline">New Booking UI</span>
+            </a>
+            <a href="index.html" class="btn btn-uu-outline btn-sm">Public Site</a>
+          </div>
+        </header>
+
+        <main class="uu-dash-content">
+          <!-- VIEW 1: Overview Dashboard -->
+          <section id="staffOverview" class="uu-dash-view active">
+            <!-- 6 KPI Cards -->
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-md-4 col-xl-2">
+                <div class="uu-kpi-card">
+                  <div class="uu-kpi-label">Total Bookings</div>
+                  <div id="staffKpiTotal" class="uu-kpi-value">0</div>
+                  <div class="uu-kpi-note">Active + past ledger</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-4 col-xl-2">
+                <div class="uu-kpi-card">
+                  <div class="uu-kpi-label">Checked-In</div>
+                  <div id="staffKpiCheckIn" class="uu-kpi-value">0</div>
+                  <div class="uu-kpi-note">In-house stays</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-4 col-xl-2">
+                <div class="uu-kpi-card">
+                  <div class="uu-kpi-label">Confirmed</div>
+                  <div id="staffKpiConfirmed" class="uu-kpi-value">0</div>
+                  <div class="uu-kpi-note">Upcoming arrivals</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-4 col-xl-2">
+                <div class="uu-kpi-card">
+                  <div class="uu-kpi-label">Available Rooms</div>
+                  <div id="staffKpiAvail" class="uu-kpi-value">10</div>
+                  <div class="uu-kpi-note">Out of 10 rooms</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-4 col-xl-2">
+                <div class="uu-kpi-card">
+                  <div class="uu-kpi-label">Occupied Now</div>
+                  <div id="staffKpiOccupied" class="uu-kpi-value">0</div>
+                  <div class="uu-kpi-note">Active stays</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-4 col-xl-2">
+                <div class="uu-kpi-card">
+                  <div class="uu-kpi-label">Maintenance</div>
+                  <div id="staffKpiMaint" class="uu-kpi-value">0</div>
+                  <div class="uu-kpi-note">Out of service</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Actions & Occupancy Visualization -->
+            <div class="row g-4 mb-4">
+              <div class="col-lg-7">
+                <div class="uu-dash-panel h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h6 mb-0">Room Occupancy Visualization (Placeholder)</h2>
+                    <span class="small text-muted">Weekly Layout</span>
+                  </div>
+                  <div class="uu-chart-bar-wrap" aria-label="Placeholder occupancy bar chart">
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar" style="height: 42%;"></div>
+                      <span class="small text-muted">Mon</span>
+                    </div>
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar is-accent" style="height: 60%;"></div>
+                      <span class="small text-muted">Tue</span>
+                    </div>
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar" style="height: 55%;"></div>
+                      <span class="small text-muted">Wed</span>
+                    </div>
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar is-accent" style="height: 74%;"></div>
+                      <span class="small text-muted">Thu</span>
+                    </div>
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar is-gold" style="height: 85%;"></div>
+                      <span class="small text-muted">Fri</span>
+                    </div>
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar is-gold" style="height: 90%;"></div>
+                      <span class="small text-muted">Sat</span>
+                    </div>
+                    <div class="uu-chart-col">
+                      <div class="uu-chart-bar is-accent" style="height: 68%;"></div>
+                      <span class="small text-muted">Sun</span>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-wrap gap-3 pt-3 small text-muted">
+                    <span><i class="bi bi-square-fill text-success me-1"></i> Standard &amp; Deluxe Placeholder</span>
+                    <span><i class="bi bi-square-fill text-warning me-1"></i> Weekend Peak Placeholder</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="uu-dash-panel h-100 d-flex flex-column justify-content-between">
+                  <div>
+                    <h2 class="h6 mb-3">Front-Desk Quick Actions &amp; 10-Room Controls</h2>
+                    <div class="d-grid gap-2">
+                      <a href="booking.html" class="btn btn-uu-outline justify-content-start">
+                        <i class="bi bi-person-plus"></i><span>Walk-In / New Guest Booking</span>
+                      </a>
+                      <button type="button" id="uuSimFullHotelBtn" class="btn btn-uu-outline justify-content-start">
+                        <i class="bi bi-house-lock"></i><span>Simulate All 10 Rooms Booked (Test Sold Out)</span>
+                      </button>
+                      <button type="button" id="uuResetDemoBtn" class="btn btn-uu-outline justify-content-start">
+                        <i class="bi bi-arrow-counterclockwise"></i><span>Reset 10-Room Demo Data</span>
+                      </button>
+                      <a href="invoice.html" class="btn btn-uu-primary justify-content-start">
+                        <i class="bi bi-printer"></i><span>Open Latest Guest Invoice</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="small text-muted pt-3 mt-3 uu-hairline-top">
+                    Live 10-room reservation store synced across Booking, Staff, and Admin pages.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recent Reservations Table (Live Store) -->
+            <div class="uu-dash-panel">
+              <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                <h2 class="h6 mb-0">Live Reservations &amp; Room Allocation</h2>
+                <div class="input-group input-group-sm" style="max-width: 260px;">
+                  <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                  <input type="text" id="staffBookingSearch" class="form-control" placeholder="Filter by Booking ID or Guest..." aria-label="Filter reservations" />
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table uu-dash-table mb-0">
+                  <thead>
+                    <tr>
+                      <th>Booking ID</th>
+                      <th>Guest</th>
+                      <th>Category</th>
+                      <th>Check-in</th>
+                      <th>Check-out</th>
+                      <th>Rooms &amp; Beds</th>
+                      <th>Status</th>
+                      <th class="text-end">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="staffBookingsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: Reservations -->
+          <section id="staffReservations" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 class="h6 mb-0">All Reservations Queue</h2>
+                <button type="button" class="btn btn-uu-outline btn-sm" data-uu-demo-action="Filter controls are visual placeholders in Phase 1.">
+                  <i class="bi bi-funnel"></i> Filter Status
+                </button>
+              </div>
+              <div class="uu-empty-state">
+                <div class="uu-empty-icon"><i class="bi bi-calendar2-x"></i></div>
+                <h3 class="h5 mb-2">Reservation Queue Empty</h3>
+                <p class="small text-muted mb-0">Upcoming guest bookings and confirmation records will populate here once connected to the backend.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 3: Room Allocation -->
+          <section id="staffAllocation" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4 pb-3 uu-hairline-bottom">
+                <div>
+                  <h2 class="h6 mb-1">10-Room Allocation Floor Grid (Date &amp; Time Inspector)</h2>
+                  <div class="small text-muted">Check which of the 10 rooms are free or occupied for any specific date &amp; time</div>
+                </div>
+                <div class="d-flex flex-wrap align-items-end gap-2">
+                  <div>
+                    <label for="staffGridDate" class="uu-field-label mb-1">Check Date</label>
+                    <input type="date" id="staffGridDate" class="form-control form-control-sm" data-uu-checkin />
+                  </div>
+                  <div>
+                    <label for="staffGridTime" class="uu-field-label mb-1">Check Time</label>
+                    <input type="time" id="staffGridTime" class="form-control form-control-sm" value="05:00" />
+                  </div>
+                  <button type="button" id="staffGridCheckBtn" class="btn btn-uu-primary btn-sm">Check Slot</button>
+                </div>
+              </div>
+              <div id="staffFloorGrid" class="uu-room-slot-grid"></div>
+            </div>
+          </section>
+
+          <!-- VIEW 4: Check-In -->
+          <section id="staffCheckIn" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <h2 class="h6 mb-3">Guest Check-In Verification Desk</h2>
+              <div class="uu-empty-state">
+                <div class="uu-empty-icon"><i class="bi bi-person-check"></i></div>
+                <h3 class="h5 mb-2">No Pending Check-Ins</h3>
+                <p class="small text-muted mb-0">Arrivals scheduled for today and ID verification actions will display here in live mode.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 5: Check-Out -->
+          <section id="staffCheckOut" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <h2 class="h6 mb-3">Guest Check-Out &amp; Invoice Settlement</h2>
+              <div class="uu-empty-state">
+                <div class="uu-empty-icon"><i class="bi bi-receipt"></i></div>
+                <h3 class="h5 mb-2">No Pending Check-Outs</h3>
+                <p class="small text-muted mb-3">Departing guest folios and final invoice printing links appear here.</p>
+                <a href="invoice.html" class="btn btn-uu-outline btn-sm">Preview Sample Invoice</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 6: Room Status -->
+          <section id="staffRoomStatus" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <h2 class="h6 mb-3">Housekeeping &amp; Room Status Overview</h2>
+              <div class="uu-empty-state">
+                <div class="uu-empty-icon"><i class="bi bi-door-open"></i></div>
+                <h3 class="h5 mb-2">Room Status Feed Disconnected</h3>
+                <p class="small text-muted mb-0">Live housekeeping readiness and room turn-around tracking are part of Phase 2 backend integration.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 7: Guest Details -->
+          <section id="staffGuestDetails" class="uu-dash-view">
+            <div class="uu-dash-panel">
+              <h2 class="h6 mb-3">Registered Guest Directory</h2>
+              <div class="uu-empty-state">
+                <div class="uu-empty-icon"><i class="bi bi-people"></i></div>
+                <h3 class="h5 mb-2">Guest Directory Empty</h3>
+                <p class="small text-muted mb-0">Guest contact profiles and stay histories will appear here once connected to a database.</p>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="/js/main.js"></script>
+    <script defer src="/js/hotel-store.js"></script>
+    <script defer src="/js/dashboard.js"></script>
+  </body>
+</html>

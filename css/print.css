@@ -1,0 +1,40 @@
+/* ==========================================================================
+   UDUPI UPHARA — PRINT INVOICE STYLES
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .no-print,
+  .uu-navbar,
+  .uu-footer,
+  .uu-toast-container {
+    display: none !important;
+  }
+
+  .uu-invoice-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .uu-section {
+    padding: 0 !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+}

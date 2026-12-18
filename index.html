@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Udupi Upahara — Hotel Reservation &amp; Room Allocation System</title>
+    <meta name="description" content="Udupi Upahara luxury coastal heritage hotel reservation and room allocation system. Experience comfort and discover authentic South Indian hospitality." />
+    <meta property="og:title" content="Udupi Upahara — Hotel Reservation & Room Allocation System" />
+    <meta property="og:description" content="Experience comfort and discover authentic South Indian hospitality at Udupi Upahara." />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <!-- Sticky Transparent-to-Solid Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top uu-navbar uu-navbar-transparent" aria-label="Primary Navigation">
+      <div class="container">
+        <a class="navbar-brand uu-brand" href="index.html">
+          <span class="uu-brand-mark" aria-hidden="true">UU</span>
+          <span>Udupi Upahara</span>
+        </a>
+
+        <button class="navbar-toggler uu-navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#uuNavbarNav" aria-controls="uuNavbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-4"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="uuNavbarNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item"><a class="nav-link uu-nav-link active" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link uu-nav-link" href="#rooms">Rooms &amp; Suites</a></li>
+            <li class="nav-item"><a class="nav-link uu-nav-link" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link uu-nav-link" href="#gallery">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link uu-nav-link" href="#about">About Us</a></li>
+            <li class="nav-item"><a class="nav-link uu-nav-link" href="#location">Location</a></li>
+            <li class="nav-item"><a class="nav-link uu-nav-link" href="track-booking.html">Track Booking</a></li>
+            <li class="nav-item"><a class="nav-link uu-nav-link" href="admin-login.html">Admin Login</a></li>
+          </ul>
+          <div class="d-flex align-items-center mt-2 mt-lg-0">
+            <a href="booking.html" class="btn btn-uu-gold btn-sm px-4">BOOK NOW</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="uu-hero">
+      <img
+        src="/src/assets/images/hero_udupi_resort_1797058621451.jpg"
+        alt="Udupi Upahara coastal heritage courtyard at golden hour"
+        class="uu-hero-media"
+        referrerpolicy="no-referrer"
+      />
+      <div class="uu-hero-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="uu-hero-content">
+          <span class="uu-kicker text-warning uu-animate-in">Coastal Karnataka · Boutique Hospitality</span>
+          <h1 class="uu-hero-title uu-animate-in uu-animate-delay-1">
+            Experience Comfort. Discover Hospitality.
+          </h1>
+          <p class="uu-hero-subtitle uu-animate-in uu-animate-delay-2">
+            Nestled beside tranquil palm groves and serene temple-town heritage, Udupi Upahara welcomes guests into sunlit teakwood courtyards, refined residences, and unhurried coastal warmth.
+          </p>
+          <div class="d-flex flex-wrap gap-3 uu-animate-in uu-animate-delay-2">
+            <a href="rooms.html" class="btn btn-uu-gold">
+              <span>Explore Rooms</span>
+              <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="booking.html" class="btn btn-uu-outline-light">
+              <span>Book Your Stay</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Floating Booking Search Section -->
+    <section class="uu-booking-bar-wrap" aria-label="Room Availability Search">
+      <div class="container">
+        <form id="uuHeroSearchForm" class="uu-booking-bar" novalidate>
+          <div class="row g-3 align-items-end">
+            <div class="col-6 col-md-4 col-lg-2">
+              <label for="searchCheckIn" class="uu-field-label">Check-in Date</label>
+              <input type="date" id="searchCheckIn" class="form-control uu-input" data-uu-checkin required />
+            </div>
+            <div class="col-6 col-md-2 col-lg-1">
+              <label for="searchCheckInTime" class="uu-field-label">Time</label>
+              <input type="time" id="searchCheckInTime" class="form-control uu-input px-2" value="13:00" required />
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+              <label for="searchCheckOut" class="uu-field-label">Check-out Date</label>
+              <input type="date" id="searchCheckOut" class="form-control uu-input" data-uu-checkout required />
+            </div>
+            <div class="col-6 col-md-2 col-lg-1">
+              <label for="searchCheckOutTime" class="uu-field-label">Time</label>
+              <input type="time" id="searchCheckOutTime" class="form-control uu-input px-2" value="11:00" required />
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+              <label for="searchRoomCount" class="uu-field-label">Rooms</label>
+              <select id="searchRoomCount" class="form-select uu-input">
+                <option value="1" selected>1 Room</option>
+                <option value="2">2 Rooms</option>
+                <option value="3">3 Rooms</option>
+                <option value="4">4 Rooms</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+              <label for="searchCategory" class="uu-field-label">Category</label>
+              <select id="searchCategory" class="form-select uu-input">
+                <option value="all" selected>All (10 Rooms)</option>
+                <option value="standard">Standard (4)</option>
+                <option value="deluxe">Deluxe (4)</option>
+                <option value="suite">Suite (2)</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-4 col-lg-2">
+              <button type="submit" class="btn btn-uu-primary w-100">
+                <i class="bi bi-search"></i>
+                <span>Check Live</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- About Hotel Section -->
+    <section id="about" class="uu-section uu-bg-cream">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="uu-img-frame uu-ratio-4x3 rounded-3 shadow-sm">
+              <img
+                src="/src/assets/images/about_hotel_courtyard_1797058621562.jpg"
+                alt="Udupi Upahara open-air courtyard verandah and lounge"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <span class="uu-kicker">About Udupi Upahara</span>
+            <h2 class="uu-section-title">Timeless Coastal Architecture &amp; Warm Indian Grace</h2>
+            <p class="text-muted mb-3">
+              Inspired by traditional coastal Karnataka manor homes, Udupi Upahara blends hand-carved teak colonnades, lime-washed walls, and tranquil water courts with modern residential serenity.
+            </p>
+            <p class="text-muted mb-4">
+              Whether visiting for coastal retreats, family gatherings, or quiet business travel, every room allocation and dining moment is curated for restorative comfort.
+            </p>
+            <div class="row g-3 mb-4 pb-2 uu-hairline-bottom">
+              <div class="col-sm-4">
+                <div class="font-display fs-4 fw-semibold text-dark tabular-nums">3</div>
+                <div class="small text-muted">Curated Room Tiers</div>
+              </div>
+              <div class="col-sm-4">
+                <div class="font-display fs-4 fw-semibold text-dark tabular-nums">24/7</div>
+                <div class="small text-muted">Concierge Reception</div>
+              </div>
+              <div class="col-sm-4">
+                <div class="font-display fs-4 fw-semibold text-dark">Udupi</div>
+                <div class="small text-muted">Coastal Heritage Dining</div>
+              </div>
+            </div>
+            <a href="rooms.html" class="btn btn-uu-outline">
+              <span>Explore More</span>
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms & Suites Section -->
+    <section id="rooms" class="uu-section uu-bg-white uu-hairline-top uu-hairline-bottom">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
+          <div>
+            <span class="uu-kicker">Accommodations</span>
+            <h2 class="uu-section-title mb-2">Rooms &amp; Suites</h2>
+            <p class="uu-section-lead mb-0">
+              Thoughtfully proportioned sanctuaries featuring artisanal woodwork, natural ventilation, and calm courtyard views.
+            </p>
+          </div>
+          <a href="rooms.html" class="btn btn-uu-outline flex-shrink-0">View All Residences</a>
+        </div>
+
+        <!-- Live 10-Room Date & Time Availability Result Panel -->
+        <div id="uuLiveAvailabilityPanel" class="uu-surface p-4 mb-5 d-none" aria-live="polite"></div>
+
+        <div class="row g-4">
+          <!-- Standard Room -->
+          <div class="col-md-6 col-lg-4">
+            <article class="uu-room-card">
+              <div class="uu-img-frame uu-ratio-4x3">
+                <img
+                  src="/src/assets/images/room_standard_serene_1797058623481.jpg"
+                  alt="Standard Room at Udupi Upahara"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="uu-room-body">
+                <div class="d-flex justify-content-between align-items-baseline mb-1">
+                  <h3 class="h4 mb-0">Standard Room</h3>
+                  <span class="uu-price-tag tabular-nums">₹ 3,200</span>
+                </div>
+                <div class="uu-meta-line">
+                  <span>4 Rooms</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>Up to 2 Guests (+1 Extra Bed)</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>320 sq. ft.</span>
+                </div>
+                <p class="text-muted small mb-3">
+                  Warm lime-wash walls, crisp cotton bedding, and soft morning daylight opening toward the central garden wing.
+                </p>
+                <div class="uu-amenity-list">
+                  <span class="uu-amenity-item"><i class="bi bi-wifi"></i> Wi-Fi</span>
+                  <span class="uu-amenity-item"><i class="bi bi-snow"></i> AC</span>
+                  <span class="uu-amenity-item"><i class="bi bi-cup-hot"></i> Tea Bar</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-uu-outline flex-fill"
+                    data-bs-toggle="modal"
+                    data-bs-target="#uuRoomDetailModal"
+                    data-uu-room-modal="standard"
+                  >
+                    View Details
+                  </button>
+                  <a href="booking.html?room=standard" class="btn btn-uu-primary flex-fill">Book Now</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Deluxe Room -->
+          <div class="col-md-6 col-lg-4">
+            <article class="uu-room-card">
+              <div class="uu-img-frame uu-ratio-4x3">
+                <img
+                  src="/src/assets/images/room_deluxe_garden_1797058623869.jpg"
+                  alt="Deluxe Room with private garden balcony"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="uu-room-body">
+                <div class="d-flex justify-content-between align-items-baseline mb-1">
+                  <h3 class="h4 mb-0">Deluxe Room</h3>
+                  <span class="uu-price-tag tabular-nums">₹ 4,800</span>
+                </div>
+                <div class="uu-meta-line">
+                  <span>4 Rooms</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>Up to 3 Guests (+1 Extra Bed)</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>440 sq. ft.</span>
+                </div>
+                <p class="text-muted small mb-3">
+                  Generous bedroom suite with carved timber doors opening onto a shaded private balcony amidst coastal palm gardens.
+                </p>
+                <div class="uu-amenity-list">
+                  <span class="uu-amenity-item"><i class="bi bi-tree"></i> Balcony</span>
+                  <span class="uu-amenity-item"><i class="bi bi-wifi"></i> Wi-Fi</span>
+                  <span class="uu-amenity-item"><i class="bi bi-bell"></i> Room Service</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-uu-outline flex-fill"
+                    data-bs-toggle="modal"
+                    data-bs-target="#uuRoomDetailModal"
+                    data-uu-room-modal="deluxe"
+                  >
+                    View Details
+                  </button>
+                  <a href="booking.html?room=deluxe" class="btn btn-uu-primary flex-fill">Book Now</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Suite Room -->
+          <div class="col-md-6 col-lg-4">
+            <article class="uu-room-card">
+              <div class="uu-img-frame uu-ratio-4x3">
+                <img
+                  src="/src/assets/images/room_heritage_suite_1797058622898.jpg"
+                  alt="Heritage Suite Room with separate living lounge"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="uu-room-body">
+                <div class="d-flex justify-content-between align-items-baseline mb-1">
+                  <h3 class="h4 mb-0">Suite Room</h3>
+                  <span class="uu-price-tag tabular-nums">₹ 7,500</span>
+                </div>
+                <div class="uu-meta-line">
+                  <span>2 Rooms</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>Up to 4 Guests (+2 Extra Beds)</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>680 sq. ft.</span>
+                </div>
+                <p class="text-muted small mb-3">
+                  Expansive heritage suite offering a separate sitting salon, arched courtyard windows, and bespoke dining privileges.
+                </p>
+                <div class="uu-amenity-list">
+                  <span class="uu-amenity-item"><i class="bi bi-door-open"></i> Living Salon</span>
+                  <span class="uu-amenity-item"><i class="bi bi-cup-straw"></i> Breakfast</span>
+                  <span class="uu-amenity-item"><i class="bi bi-car-front"></i> Valet</span>
+                </div>
+                <div class="d-flex gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-uu-outline flex-fill"
+                    data-bs-toggle="modal"
+                    data-bs-target="#uuRoomDetailModal"
+                    data-uu-room-modal="suite"
+                  >
+                    View Details
+                  </button>
+                  <a href="booking.html?room=suite" class="btn btn-uu-primary flex-fill">Book Now</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="uu-section uu-bg-cream">
+      <div class="container">
+        <div class="row g-5 align-items-center mb-5">
+          <div class="col-lg-6">
+            <span class="uu-kicker">Guest Amenities</span>
+            <h2 class="uu-section-title">Curated Hospitality &amp; Daily Comforts</h2>
+            <p class="uu-section-lead">
+              Every stay at Udupi Upahara is supported by attentive round-the-clock care, authentic vegetarian coastal cuisine, and peaceful spaces designed for effortless living.
+            </p>
+          </div>
+          <div class="col-lg-6">
+            <div class="uu-surface p-3">
+              <div class="row g-3 align-items-center">
+                <div class="col-sm-5">
+                  <div class="uu-img-frame uu-ratio-4x3 rounded">
+                    <img
+                      src="/src/assets/images/dining_udupi_restaurant_1797058622453.jpg"
+                      alt="Udupi Upahara Courtyard Restaurant"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                </div>
+                <div class="col-sm-7">
+                  <div class="small text-muted mb-1">Featured Culinary Space</div>
+                  <h3 class="h5 mb-2">The Upahara Courtyard Dining</h3>
+                  <p class="small text-muted mb-0">
+                    Seasonal coastal Udupi delicacies served in an arched stone-and-teak dining hall overlooking the evening garden.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="uu-service-card">
+              <div class="uu-icon-box"><i class="bi bi-cup-hot"></i></div>
+              <h3 class="h5 mb-2">Restaurant</h3>
+              <p class="text-muted small mb-0">
+                Authentic Udupi culinary heritage crafted daily with locally sourced spices, filter coffee, and brass-plated service.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="uu-service-card">
+              <div class="uu-icon-box"><i class="bi bi-wifi"></i></div>
+              <h3 class="h5 mb-2">Free Wi-Fi</h3>
+              <p class="text-muted small mb-0">
+                High-speed wireless connectivity across all suites, garden verandahs, and quiet work lounges.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="uu-service-card">
+              <div class="uu-icon-box"><i class="bi bi-bell"></i></div>
+              <h3 class="h5 mb-2">Room Service</h3>
+              <p class="text-muted small mb-0">
+                Prompt, discreet in-room dining and refreshment delivery tailored to your schedule morning through night.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="uu-service-card">
+              <div class="uu-icon-box"><i class="bi bi-car-front"></i></div>
+              <h3 class="h5 mb-2">Parking</h3>
+              <p class="text-muted small mb-0">
+                Shaded on-premise vehicle parking with attentive arrival assistance and 24-hour perimeter security.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="uu-service-card">
+              <div class="uu-icon-box"><i class="bi bi-stars"></i></div>
+              <h3 class="h5 mb-2">Housekeeping</h3>
+              <p class="text-muted small mb-0">
+                Thorough daily room care, crisp linen refreshment, and evening turndown service maintaining quiet perfection.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="uu-service-card">
+              <div class="uu-icon-box"><i class="bi bi-clock-history"></i></div>
+              <h3 class="h5 mb-2">24/7 Reception</h3>
+              <p class="text-muted small mb-0">
+                Dedicated front-desk concierge for check-ins, local coastal excursions, and seamless room allocation support.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="uu-section uu-bg-white uu-hairline-top uu-hairline-bottom">
+      <div class="container">
+        <div class="text-center max-w-2xl mx-auto mb-4">
+          <span class="uu-kicker">Visual Tour</span>
+          <h2 class="uu-section-title">Property &amp; Spaces Gallery</h2>
+          <p class="text-muted mx-auto" style="max-width: 58ch;">
+            Explore our coastal courtyard exterior, serene residences, arched interiors, and fine dining spaces.
+          </p>
+        </div>
+
+        <div class="d-flex justify-content-center mb-5">
+          <div class="uu-filter-bar" role="group" aria-label="Gallery Category Filters">
+            <button type="button" class="uu-filter-btn active" data-gallery-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="uu-filter-btn" data-gallery-filter="exterior" aria-pressed="false">Hotel Exterior</button>
+            <button type="button" class="uu-filter-btn" data-gallery-filter="rooms" aria-pressed="false">Rooms</button>
+            <button type="button" class="uu-filter-btn" data-gallery-filter="restaurant" aria-pressed="false">Restaurant</button>
+            <button type="button" class="uu-filter-btn" data-gallery-filter="interior" aria-pressed="false">Interior</button>
+            <button type="button" class="uu-filter-btn" data-gallery-filter="dining" aria-pressed="false">Dining Area</button>
+            <button type="button" class="uu-filter-btn" data-gallery-filter="surroundings" aria-pressed="false">Surroundings</button>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4" data-gallery-category="exterior surroundings">
+            <div
+              class="uu-gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#uuGalleryLightbox"
+              data-gallery-trigger
+              data-img-src="/src/assets/images/hero_udupi_resort_1797058621451.jpg"
+              data-img-title="Evening Reflecting Courtyard"
+              data-img-category="Hotel Exterior · Surroundings"
+            >
+              <div class="uu-img-frame uu-ratio-4x3">
+                <img src="/src/assets/images/hero_udupi_resort_1797058621451.jpg" alt="Evening Reflecting Courtyard" referrerpolicy="no-referrer" />
+              </div>
+              <div class="uu-gallery-caption">
+                <div>
+                  <div class="fw-medium small">Evening Reflecting Courtyard</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">Hotel Exterior &middot; Surroundings</div>
+                </div>
+                <i class="bi bi-arrows-angle-expand text-muted"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-gallery-category="interior">
+            <div
+              class="uu-gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#uuGalleryLightbox"
+              data-gallery-trigger
+              data-img-src="/src/assets/images/about_hotel_courtyard_1797058621562.jpg"
+              data-img-title="Heritage Verandah Lobby"
+              data-img-category="Interior"
+            >
+              <div class="uu-img-frame uu-ratio-4x3">
+                <img src="/src/assets/images/about_hotel_courtyard_1797058621562.jpg" alt="Heritage Verandah Lobby" referrerpolicy="no-referrer" />
+              </div>
+              <div class="uu-gallery-caption">
+                <div>
+                  <div class="fw-medium small">Heritage Verandah Lobby</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">Interior</div>
+                </div>
+                <i class="bi bi-arrows-angle-expand text-muted"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-gallery-category="rooms interior">
+            <div
+              class="uu-gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#uuGalleryLightbox"
+              data-gallery-trigger
+              data-img-src="/src/assets/images/room_standard_serene_1797058623481.jpg"
+              data-img-title="Standard Courtyard Room"
+              data-img-category="Rooms · Interior"
+            >
+              <div class="uu-img-frame uu-ratio-4x3">
+                <img src="/src/assets/images/room_standard_serene_1797058623481.jpg" alt="Standard Courtyard Room" referrerpolicy="no-referrer" />
+              </div>
+              <div class="uu-gallery-caption">
+                <div>
+                  <div class="fw-medium small">Standard Courtyard Room</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">Rooms &middot; Interior</div>
+                </div>
+                <i class="bi bi-arrows-angle-expand text-muted"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-gallery-category="rooms surroundings">
+            <div
+              class="uu-gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#uuGalleryLightbox"
+              data-gallery-trigger
+              data-img-src="/src/assets/images/room_deluxe_garden_1797058623869.jpg"
+              data-img-title="Deluxe Palm Balcony Suite"
+              data-img-category="Rooms · Surroundings"
+            >
+              <div class="uu-img-frame uu-ratio-4x3">
+                <img src="/src/assets/images/room_deluxe_garden_1797058623869.jpg" alt="Deluxe Palm Balcony Suite" referrerpolicy="no-referrer" />
+              </div>
+              <div class="uu-gallery-caption">
+                <div>
+                  <div class="fw-medium small">Deluxe Palm Balcony</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">Rooms &middot; Surroundings</div>
+                </div>
+                <i class="bi bi-arrows-angle-expand text-muted"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-gallery-category="rooms interior">
+            <div
+              class="uu-gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#uuGalleryLightbox"
+              data-gallery-trigger
+              data-img-src="/src/assets/images/room_heritage_suite_1797058622898.jpg"
+              data-img-title="Heritage Suite Living Lounge"
+              data-img-category="Rooms · Interior"
+            >
+              <div class="uu-img-frame uu-ratio-4x3">
+                <img src="/src/assets/images/room_heritage_suite_1797058622898.jpg" alt="Heritage Suite Living Lounge" referrerpolicy="no-referrer" />
+              </div>
+              <div class="uu-gallery-caption">
+                <div>
+                  <div class="fw-medium small">Heritage Suite Living Salon</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">Rooms &middot; Interior</div>
+                </div>
+                <i class="bi bi-arrows-angle-expand text-muted"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4" data-gallery-category="restaurant dining">
+            <div
+              class="uu-gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#uuGalleryLightbox"
+              data-gallery-trigger
+              data-img-src="/src/assets/images/dining_udupi_restaurant_1797058622453.jpg"
+              data-img-title="Arched Courtyard Dining Hall"
+              data-img-category="Restaurant · Dining Area"
+            >
+              <div class="uu-img-frame uu-ratio-4x3">
+                <img src="/src/assets/images/dining_udupi_restaurant_1797058622453.jpg" alt="Arched Courtyard Dining Hall" referrerpolicy="no-referrer" />
+              </div>
+              <div class="uu-gallery-caption">
+                <div>
+                  <div class="fw-medium small">Arched Courtyard Dining Hall</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">Restaurant &middot; Dining Area</div>
+                </div>
+                <i class="bi bi-arrows-angle-expand text-muted"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="uu-section uu-bg-forest">
+      <div class="container">
+        <div class="row g-4 align-items-end mb-5">
+          <div class="col-lg-7">
+            <span class="uu-kicker">The Udupi Upahara Difference</span>
+            <h2 class="uu-section-title mb-0">Designed for Unhurried Stays &amp; Effortless Room Care</h2>
+          </div>
+          <div class="col-lg-5">
+            <p class="mb-0" style="color: rgba(247, 243, 235, 0.82);">
+              From transparent booking confirmation to personalized front-desk allocation, every detail honours traditional hospitality.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="p-4 rounded-3 h-100" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(198,166,107,0.25);">
+              <i class="bi bi-compass fs-3 text-warning mb-3 d-block"></i>
+              <h3 class="h5 text-white mb-2">Coastal Sanctuary</h3>
+              <p class="small mb-0" style="color: rgba(247, 243, 235, 0.78);">
+                Serene palm-lined gardens minutes from Udupi's temple quarter and Arabian Sea beaches.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="p-4 rounded-3 h-100" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(198,166,107,0.25);">
+              <i class="bi bi-key fs-3 text-warning mb-3 d-block"></i>
+              <h3 class="h5 text-white mb-2">Smart Room Allocation</h3>
+              <p class="small mb-0" style="color: rgba(247, 243, 235, 0.78);">
+                Structured reservation tracking and prompt check-in desk coordination for stress-free arrivals.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="p-4 rounded-3 h-100" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(198,166,107,0.25);">
+              <i class="bi bi-award fs-3 text-warning mb-3 d-block"></i>
+              <h3 class="h5 text-white mb-2">Heritage Craftsmanship</h3>
+              <p class="small mb-0" style="color: rgba(247, 243, 235, 0.78);">
+                Hand-finished teak interiors, natural stone floors, and quiet acoustic comfort in every wing.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="p-4 rounded-3 h-100" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(198,166,107,0.25);">
+              <i class="bi bi-receipt fs-3 text-warning mb-3 d-block"></i>
+              <h3 class="h5 text-white mb-2">Transparent Billing</h3>
+              <p class="small mb-0" style="color: rgba(247, 243, 235, 0.78);">
+                Clear tariff structures, instant booking lookup, and clean print-ready guest invoices.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guest Testimonials Section (Visual Placeholders Only) -->
+    <section class="uu-section uu-bg-cream">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="uu-kicker">Guest Impressions</span>
+          <h2 class="uu-section-title">Guest Review Placeholders</h2>
+          <p class="text-muted mx-auto mb-0" style="max-width: 58ch;">
+            Visual layout placeholders reserved for verified guest feedback upon live deployment.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="uu-testimonial-card">
+              <div>
+                <div class="uu-quote-icon"><i class="bi bi-quote"></i></div>
+                <p class="text-muted mb-4">
+                  "Guest review content placeholder — reserved for verified feedback describing stay tranquility, courtyard ambiance, and welcoming reception care."
+                </p>
+              </div>
+              <div class="pt-3 uu-hairline-top d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-semibold small">Guest Review Placeholder I</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">Standard Room &middot; Placeholder Stay</div>
+                </div>
+                <div class="text-warning small" aria-label="Placeholder rating display">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="uu-testimonial-card">
+              <div>
+                <div class="uu-quote-icon"><i class="bi bi-quote"></i></div>
+                <p class="text-muted mb-4">
+                  "Guest review content placeholder — reserved for verified family stay impressions, garden balcony views, and authentic Udupi dining service."
+                </p>
+              </div>
+              <div class="pt-3 uu-hairline-top d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-semibold small">Guest Review Placeholder II</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">Deluxe Room &middot; Placeholder Stay</div>
+                </div>
+                <div class="text-warning small" aria-label="Placeholder rating display">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="uu-testimonial-card">
+              <div>
+                <div class="uu-quote-icon"><i class="bi bi-quote"></i></div>
+                <p class="text-muted mb-4">
+                  "Guest review content placeholder — reserved for verified Heritage Suite review highlighting living salon comfort and effortless check-in."
+                </p>
+              </div>
+              <div class="pt-3 uu-hairline-top d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-semibold small">Guest Review Placeholder III</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">Suite Room &middot; Placeholder Stay</div>
+                </div>
+                <div class="text-warning small" aria-label="Placeholder rating display">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Hotel Location & Directions Section -->
+    <section id="location" class="uu-section uu-bg-white">
+      <div class="container">
+        <div class="row g-4 align-items-end mb-4">
+          <div class="col-lg-7">
+            <span class="uu-kicker">Find Us in Udupi</span>
+            <h2 class="uu-section-title mb-2">Live Hotel Location &amp; Directions</h2>
+            <p class="text-muted mb-0">
+              Located along Coastal Heritage Road in Udupi, Karnataka — minutes from Sri Krishna Matha and Malpe Beach.
+            </p>
+          </div>
+          <div class="col-lg-5 text-lg-end">
+            <span class="uu-location-badge">
+              <span class="uu-location-dot" aria-hidden="true"></span>
+              <span>Hotel Pin Active &middot; 13.3409&deg; N, 74.7421&deg; E</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-8">
+            <div class="uu-map-frame h-100">
+              <iframe
+                id="uuHotelMapFrame"
+                title="Udupi Upahara Hotel Live Location Map"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=74.728%2C13.331%2C74.756%2C13.351&amp;layer=mapnik&amp;marker=13.3409%2C74.7421"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="uu-surface p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h3 class="h5 mb-3">Udupi Upahara</h3>
+                <ul class="list-unstyled d-grid gap-3 small mb-4">
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-geo-alt-fill text-success mt-1"></i>
+                    <div>
+                      <div class="fw-semibold text-dark">Hotel Address</div>
+                      <div class="text-muted">Coastal Heritage Road, Udupi &ndash; 576101, Karnataka, India</div>
+                    </div>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-crosshair text-success mt-1"></i>
+                    <div>
+                      <div class="fw-semibold text-dark">GPS Coordinates</div>
+                      <div class="font-mono-code text-muted">13.3409, 74.7421</div>
+                    </div>
+                  </li>
+                  <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-signpost-2 text-success mt-1"></i>
+                    <div>
+                      <div class="fw-semibold text-dark">Nearby Landmarks</div>
+                      <div class="text-muted">
+                        Sri Krishna Matha (~1.2 km) &middot; Udupi Railway Station (~3.8 km) &middot; Malpe Beach (~6.5 km)
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+
+                <div id="uuLiveDistanceBox" class="p-3 rounded-3 mb-4 d-none" style="background-color: var(--uu-cream); border: 1px solid var(--uu-border);">
+                  <div class="small fw-semibold text-dark mb-1">
+                    <i class="bi bi-compass me-1 text-success"></i>Distance From Your Location
+                  </div>
+                  <div id="uuLiveDistanceText" class="small text-muted"></div>
+                </div>
+              </div>
+
+              <div class="d-grid gap-2">
+                <a
+                  id="uuDirectionsLink"
+                  href="https://www.google.com/maps/dir/?api=1&amp;destination=13.3409,74.7421"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-uu-primary"
+                >
+                  <i class="bi bi-map"></i>
+                  <span>Open Live Directions</span>
+                </a>
+                <button type="button" id="uuCheckDistanceBtn" class="btn btn-uu-outline">
+                  <i class="bi bi-geo"></i>
+                  <span>Check Distance From Me</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="uu-footer">
+      <div class="container">
+        <div class="row g-5 pb-4 mb-4" style="border-bottom: 1px solid rgba(255,255,255,0.12);">
+          <div class="col-lg-4">
+            <div class="uu-brand text-white mb-3">
+              <span class="uu-brand-mark" aria-hidden="true">UU</span>
+              <span>Udupi Upahara</span>
+            </div>
+            <p class="small mb-4" style="color: rgba(247,243,235,0.75); max-width: 36ch;">
+              A serene coastal boutique hotel &amp; room allocation experience pairing traditional Indian hospitality with refined modern luxury.
+            </p>
+            <div class="d-flex gap-2">
+              <a href="#" class="uu-social-link" aria-label="Instagram" data-uu-demo-action="Social link placeholder (Instagram)."><i class="bi bi-instagram"></i></a>
+              <a href="#" class="uu-social-link" aria-label="Facebook" data-uu-demo-action="Social link placeholder (Facebook)."><i class="bi bi-facebook"></i></a>
+              <a href="#" class="uu-social-link" aria-label="YouTube" data-uu-demo-action="Social link placeholder (YouTube)."><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h6 class="h6">Explore</h6>
+            <ul class="list-unstyled uu-footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="rooms.html">Rooms &amp; Suites</a></li>
+              <li><a href="room-details.html">Room Details</a></li>
+              <li><a href="booking.html">Book a Stay</a></li>
+              <li><a href="track-booking.html">Track Booking</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <h6 class="h6">Management &amp; Documents</h6>
+            <ul class="list-unstyled uu-footer-links">
+              <li><a href="invoice.html">Sample Invoice UI</a></li>
+              <li><a href="admin-login.html">Staff / Admin Login</a></li>
+              <li><a href="staff-dashboard.html">Staff Dashboard UI</a></li>
+              <li><a href="admin-dashboard.html">Admin Dashboard UI</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3">
+            <h6 class="h6">Contact Placeholder</h6>
+            <ul class="list-unstyled small d-grid gap-2" style="color: rgba(247,243,235,0.78);">
+              <li><a href="#location" class="text-reset"><i class="bi bi-geo-alt me-2 text-warning"></i>Coastal Heritage Road, Udupi, Karnataka</a></li>
+              <li><i class="bi bi-telephone me-2 text-warning"></i>+91 820 000 0000 (Placeholder)</li>
+              <li><i class="bi bi-envelope me-2 text-warning"></i>reservations@udupiupahara.example</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small" style="color: rgba(247,243,235,0.65);">
+          <span>&copy; 2026 Udupi Upahara Hospitality. All rights reserved.</span>
+          <span>Phase 1 Frontend UI/UX Prototype</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Room Detail Quick Modal -->
+    <div class="modal fade" id="uuRoomDetailModal" tabindex="-1" aria-labelledby="uuModalRoomTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 overflow-hidden">
+          <div class="row g-0">
+            <div class="col-md-5">
+              <div class="uu-img-frame h-100" style="min-height: 260px;">
+                <img id="uuModalRoomImg" src="/src/assets/images/room_standard_serene_1797058623481.jpg" alt="Room Preview" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+            <div class="col-md-7">
+              <div class="modal-header border-bottom">
+                <div>
+                  <div id="uuModalRoomSubtitle" class="small text-muted">Courtyard Wing</div>
+                  <h5 class="modal-title font-display" id="uuModalRoomTitle">Standard Room</h5>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body p-4">
+                <div id="uuModalRoomMeta" class="small fw-medium text-success mb-2"></div>
+                <p id="uuModalRoomDesc" class="text-muted small mb-3"></p>
+                <div class="small fw-semibold mb-2">Included Amenities</div>
+                <div id="uuModalRoomAmenities" class="row g-2 mb-4"></div>
+                <div class="d-flex flex-wrap gap-2">
+                  <a id="uuModalDetailsBtn" href="room-details.html" class="btn btn-uu-outline flex-fill">Full Room Details</a>
+                  <a id="uuModalBookBtn" href="booking.html" class="btn btn-uu-primary flex-fill">Book This Room</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery Lightbox Modal -->
+    <div class="modal fade" id="uuGalleryLightbox" tabindex="-1" aria-labelledby="uuLightboxTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0">
+          <div class="modal-header">
+            <div>
+              <div id="uuLightboxCategory" class="small text-muted">Gallery</div>
+              <h5 id="uuLightboxTitle" class="modal-title font-display">Property View</h5>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-0">
+            <img id="uuLightboxImg" src="/src/assets/images/hero_udupi_resort_1797058621451.jpg" alt="Gallery Lightbox View" class="w-100 d-block" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="/js/main.js"></script>
+    <script defer src="/js/hotel-store.js"></script>
+    <script defer src="/js/gallery.js"></script>
+    <script defer src="/js/booking-ui.js"></script>
+  </body>
+</html>
