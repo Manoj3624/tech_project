@@ -261,14 +261,18 @@
   }
 
   function ensureInitialized() {
-    if (!localStorage.getItem(STORAGE_KEY_ROOMS)) {
-      saveJson(STORAGE_KEY_ROOMS, DEFAULT_ROOMS);
-    }
-    if (!localStorage.getItem(STORAGE_KEY_BOOKINGS)) {
-      saveJson(STORAGE_KEY_BOOKINGS, buildSeedBookings());
-    }
-    if (!localStorage.getItem(STORAGE_KEY_COUNTER)) {
-      saveJson(STORAGE_KEY_COUNTER, 1004);
+    try {
+      if (!localStorage.getItem(STORAGE_KEY_ROOMS)) {
+        saveJson(STORAGE_KEY_ROOMS, DEFAULT_ROOMS);
+      }
+      if (!localStorage.getItem(STORAGE_KEY_BOOKINGS)) {
+        saveJson(STORAGE_KEY_BOOKINGS, buildSeedBookings());
+      }
+      if (!localStorage.getItem(STORAGE_KEY_COUNTER)) {
+        saveJson(STORAGE_KEY_COUNTER, 1004);
+      }
+    } catch (e) {
+      // Ignore storage access errors
     }
   }
 

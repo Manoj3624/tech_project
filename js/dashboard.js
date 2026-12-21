@@ -194,10 +194,11 @@
       if (tbody) {
         const filtered = bookings.filter(function (b) {
           if (!query) return true;
+          const roomListStr = Array.isArray(b.roomNumbers) ? b.roomNumbers.join(',') : '';
           return (
-            b.bookingId.toLowerCase().indexOf(query) !== -1 ||
-            b.guestName.toLowerCase().indexOf(query) !== -1 ||
-            b.roomNumbers.join(',').indexOf(query) !== -1
+            String(b.bookingId || '').toLowerCase().indexOf(query) !== -1 ||
+            String(b.guestName || '').toLowerCase().indexOf(query) !== -1 ||
+            roomListStr.indexOf(query) !== -1
           );
         });
 
@@ -209,6 +210,7 @@
             .map(function (b) {
               const catName = (store.CATEGORIES[b.category] && store.CATEGORIES[b.category].name) || b.category;
               const bedsText = b.extraBeds > 0 ? ' · +' + b.extraBeds + ' Bed' : '';
+              const roomsDisplay = Array.isArray(b.roomNumbers) ? b.roomNumbers.join(', ') : '';
               return (
                 '<tr>' +
                 '<td class="font-mono-code fw-medium">' + escapeHtml(b.bookingId) + '</td>' +
@@ -216,7 +218,7 @@
                 '<td>' + escapeHtml(catName) + '</td>' +
                 '<td class="small tabular-nums">' + escapeHtml(store.formatReadableDateTime(b.checkIn)) + '</td>' +
                 '<td class="small tabular-nums">' + escapeHtml(store.formatReadableDateTime(b.checkOut)) + '</td>' +
-                '<td class="font-mono-code small">Room ' + escapeHtml(b.roomNumbers.join(', ')) + escapeHtml(bedsText) + '</td>' +
+                '<td class="font-mono-code small">Room ' + escapeHtml(roomsDisplay) + escapeHtml(bedsText) + '</td>' +
                 '<td><span class="' + statusBadgeClass(b.status) + '">' + escapeHtml(b.status) + '</span></td>' +
                 '<td class="text-end">' +
                 '<div class="btn-group btn-group-sm">' +
@@ -295,6 +297,13 @@
       setText('adminKpiRoomTotal', String(rooms.length));
       setText('adminKpiBookings', String(activeBookings.length));
 
+      Object.keys(store.CATEGORIES).forEach(function (catKey) {
+        const cat = store.CATEGORIES[catKey];
+        document.querySelectorAll('[data-overview-cat-rate="' + catKey + '"]').forEach(function (el) {
+          el.textContent = '(' + store.formatINR(cat.ratePerNight) + '/night)';
+        });
+      });
+
       const adminBookingsTbody = document.getElementById('adminBookingsTbody');
       if (adminBookingsTbody) {
         if (bookings.length === 0) {
@@ -304,10 +313,11 @@
           adminBookingsTbody.innerHTML = bookings
             .map(function (b) {
               const catName = (store.CATEGORIES[b.category] && store.CATEGORIES[b.category].name) || b.category;
+              const roomsDisplay = Array.isArray(b.roomNumbers) ? b.roomNumbers.join(', ') : '';
               return (
                 '<tr>' +
                 '<td class="font-mono-code fw-medium">' + escapeHtml(b.bookingId) + '</td>' +
-                '<td>' + escapeHtml(b.guestName) + '<div class="small text-muted">Room ' + escapeHtml(b.roomNumbers.join(', ')) + (b.extraBeds > 0 ? ' · +' + b.extraBeds + ' Bed' : '') + '</div></td>' +
+                '<td>' + escapeHtml(b.guestName) + '<div class="small text-muted">Room ' + escapeHtml(roomsDisplay) + (b.extraBeds > 0 ? ' · +' + b.extraBeds + ' Bed' : '') + '</div></td>' +
                 '<td>' + escapeHtml(catName) + '</td>' +
                 '<td class="small tabular-nums">' + escapeHtml(store.formatReadableDateTime(b.checkIn)) + ' → ' + escapeHtml(store.formatReadableDateTime(b.checkOut)) + '</td>' +
                 '<td class="tabular-nums fw-medium">' + escapeHtml(store.formatINR(b.pricing ? b.pricing.totalAmount : 0)) + '</td>' +
@@ -475,6 +485,14 @@
             : 'All 10 rooms are already booked or in maintenance for today.'
         );
         renderAll();
+      });
+    }
+
+    const goCategoriesBtn = document.getElementById('uuGoCategoriesBtn');
+    if (goCategoriesBtn) {
+      goCategoriesBtn.addEventListener('click', function () {
+        const targetBtn = document.querySelector('[data-dash-target="adminCategories"]');
+        if (targetBtn) targetBtn.click();
       });
     }
 
