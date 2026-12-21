@@ -10,8 +10,9 @@
   const STORAGE_KEY_BOOKINGS = 'uu_hotel_bookings_v1';
   const STORAGE_KEY_PENDING = 'uu_pending_checkout_v1';
   const STORAGE_KEY_COUNTER = 'uu_booking_counter_v1';
+  const STORAGE_KEY_CATEGORIES = 'uu_hotel_categories_v1';
 
-  const CATEGORIES = {
+  const DEFAULT_CATEGORIES = {
     standard: {
       key: 'standard',
       name: 'Standard Room',
@@ -40,6 +41,38 @@
       maxExtraBedsPerRoom: 2
     }
   };
+
+  function cloneDefaultCategories() {
+    const copy = {};
+    Object.keys(DEFAULT_CATEGORIES).forEach(function (k) {
+      copy[k] = Object.assign({}, DEFAULT_CATEGORIES[k]);
+    });
+    return copy;
+  }
+
+  const CATEGORIES = cloneDefaultCategories();
+
+  (function hydrateCategories() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_CATEGORIES);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object') return;
+      Object.keys(CATEGORIES).forEach(function (k) {
+        if (!saved[k]) return;
+        const rate = Number(saved[k].ratePerNight);
+        const bedRate = Number(saved[k].extraBedRate);
+        if (!Number.isNaN(rate) && rate > 0) {
+          CATEGORIES[k].ratePerNight = Math.round(rate);
+        }
+        if (!Number.isNaN(bedRate) && bedRate >= 0) {
+          CATEGORIES[k].extraBedRate = Math.round(bedRate);
+        }
+      });
+    } catch (e) {
+      // Ignore storage parse errors
+    }
+  })();
 
   const DEFAULT_ROOMS = [
     { roomNo: '101', category: 'standard', floor: 'Courtyard Floor 1', status: 'Available' },
@@ -603,11 +636,40 @@
     return freeRooms.length;
   }
 
+  function updateCategoryPricing(categoryKey, ratePerNight, extraBedRate) {
+    const cat = CATEGORIES[categoryKey];
+    if (!cat) return null;
+    const nextRate = Number(ratePerNight);
+    if (Number.isNaN(nextRate) || nextRate <= 0) return null;
+    cat.ratePerNight = Math.round(nextRate);
+
+    if (extraBedRate !== undefined && extraBedRate !== null && extraBedRate !== '') {
+      const nextBedRate = Number(extraBedRate);
+      if (!Number.isNaN(nextBedRate) && nextBedRate >= 0) {
+        cat.extraBedRate = Math.round(nextBedRate);
+      }
+    }
+
+    const toStore = {};
+    Object.keys(CATEGORIES).forEach(function (k) {
+      toStore[k] = {
+        ratePerNight: CATEGORIES[k].ratePerNight,
+        extraBedRate: CATEGORIES[k].extraBedRate
+      };
+    });
+    saveJson(STORAGE_KEY_CATEGORIES, toStore);
+    return cat;
+  }
+
   function resetDemoData() {
     saveJson(STORAGE_KEY_ROOMS, DEFAULT_ROOMS);
     saveJson(STORAGE_KEY_BOOKINGS, buildSeedBookings());
     saveJson(STORAGE_KEY_COUNTER, 1004);
     localStorage.removeItem(STORAGE_KEY_PENDING);
+    localStorage.removeItem(STORAGE_KEY_CATEGORIES);
+    Object.keys(DEFAULT_CATEGORIES).forEach(function (k) {
+      Object.assign(CATEGORIES[k], DEFAULT_CATEGORIES[k]);
+    });
   }
 
   function setPendingCheckout(draft) {
@@ -631,6 +693,7 @@
     formatINR: formatINR,
     computeNights: computeNights,
     calculatePricing: calculatePricing,
+    updateCategoryPricing: updateCategoryPricing,
     getRooms: getRooms,
     getBookings: getBookings,
     checkAvailability: checkAvailability,

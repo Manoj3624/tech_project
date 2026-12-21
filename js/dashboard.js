@@ -319,6 +319,71 @@
         }
       }
 
+      const adminCategoriesGrid = document.getElementById('adminCategoriesGrid');
+      if (adminCategoriesGrid) {
+        adminCategoriesGrid.innerHTML = Object.keys(store.CATEGORIES)
+          .map(function (catKey) {
+            const cat = store.CATEGORIES[catKey];
+            const catRoomsCount = rooms.filter(function (r) {
+              return r.category === catKey;
+            }).length;
+            return (
+              '<div class="col-md-4">' +
+              '<form class="uu-dash-panel h-100 d-flex flex-column justify-content-between" data-category-price-form="' + escapeHtml(catKey) + '">' +
+              '<div>' +
+              '<div class="d-flex justify-content-between align-items-start gap-2 mb-1">' +
+              '<h2 class="h5 mb-0">' + escapeHtml(cat.name) + '</h2>' +
+              '<span class="badge text-bg-light border">' + catRoomsCount + ' Rooms</span>' +
+              '</div>' +
+              '<div class="small text-muted mb-3">' + escapeHtml(cat.subtitle) + ' &middot; Base ' + cat.baseGuests + ' Guests</div>' +
+              '<div class="mb-3">' +
+              '<div class="small text-muted">Current Nightly Tariff</div>' +
+              '<div class="fs-4 fw-semibold text-success tabular-nums">' + escapeHtml(store.formatINR(cat.ratePerNight)) + ' <span class="small fw-normal text-muted">/ night</span></div>' +
+              '</div>' +
+              '<div class="row g-2 mb-3">' +
+              '<div class="col-6">' +
+              '<label class="uu-field-label" for="catRate_' + escapeHtml(catKey) + '">Nightly Rate (&#8377;)</label>' +
+              '<input type="number" id="catRate_' + escapeHtml(catKey) + '" name="ratePerNight" class="form-control uu-input tabular-nums" min="500" step="50" value="' + cat.ratePerNight + '" required />' +
+              '</div>' +
+              '<div class="col-6">' +
+              '<label class="uu-field-label" for="catBedRate_' + escapeHtml(catKey) + '">Extra Bed (&#8377;)</label>' +
+              '<input type="number" id="catBedRate_' + escapeHtml(catKey) + '" name="extraBedRate" class="form-control uu-input tabular-nums" min="0" step="50" value="' + cat.extraBedRate + '" required />' +
+              '</div>' +
+              '</div>' +
+              '</div>' +
+              '<button type="submit" class="btn btn-uu-primary btn-sm w-100">Update Price</button>' +
+              '</form>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        adminCategoriesGrid.querySelectorAll('[data-category-price-form]').forEach(function (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const catKey = form.getAttribute('data-category-price-form');
+            const rateInput = form.querySelector('input[name="ratePerNight"]');
+            const bedRateInput = form.querySelector('input[name="extraBedRate"]');
+            const nextRate = Number(rateInput && rateInput.value);
+            const nextBedRate = Number(bedRateInput && bedRateInput.value);
+
+            if (Number.isNaN(nextRate) || nextRate <= 0 || Number.isNaN(nextBedRate) || nextBedRate < 0) {
+              window.uuShowToast('Invalid Price', 'Please enter a valid positive nightly tariff and non-negative extra bed rate.');
+              return;
+            }
+
+            const updated = store.updateCategoryPricing(catKey, nextRate, nextBedRate);
+            if (updated) {
+              window.uuShowToast(
+                updated.name + ' Price Updated',
+                'Nightly tariff set to ' + store.formatINR(updated.ratePerNight) + ' (Extra bed ' + store.formatINR(updated.extraBedRate) + ').'
+              );
+              renderAll();
+            }
+          });
+        });
+      }
+
       const adminRoomsTbody = document.getElementById('adminRoomsTbody');
       if (adminRoomsTbody) {
         adminRoomsTbody.innerHTML = rooms
@@ -332,14 +397,44 @@
               '<td class="tabular-nums">' + escapeHtml(store.formatINR(cat.ratePerNight)) + ' / night</td>' +
               '<td><span class="' + statusBadgeClass(r.status) + '">' + escapeHtml(r.status) + '</span></td>' +
               '<td class="text-end">' +
-              '<button type="button" class="btn btn-uu-outline btn-sm" data-toggle-maint="' + escapeHtml(r.roomNo) + '">' +
+              '<div class="btn-group btn-group-sm">' +
+              '<button type="button" class="btn btn-uu-outline" data-edit-room="' + escapeHtml(r.roomNo) + '">Edit / Price</button>' +
+              '<button type="button" class="btn btn-uu-outline" data-toggle-maint="' + escapeHtml(r.roomNo) + '">' +
               (r.status === 'Maintenance' ? 'Mark Available' : 'Set Maintenance') +
               '</button>' +
+              '</div>' +
               '</td>' +
               '</tr>'
             );
           })
           .join('');
+
+        adminRoomsTbody.querySelectorAll('[data-edit-room]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const roomNo = btn.getAttribute('data-edit-room');
+            const room = rooms.find(function (item) {
+              return item.roomNo === roomNo;
+            });
+            if (!room) return;
+            const cat = store.CATEGORIES[room.category] || store.CATEGORIES.standard;
+            const numInput = document.getElementById('modalRoomNumber');
+            const catSelect = document.getElementById('modalRoomCategory');
+            const priceInput = document.getElementById('modalRoomPrice');
+            const floorInput = document.getElementById('modalRoomFloor');
+            const statusSelect = document.getElementById('modalRoomStatus');
+
+            if (numInput) numInput.value = room.roomNo;
+            if (catSelect) catSelect.value = cat.name;
+            if (priceInput) priceInput.value = String(cat.ratePerNight);
+            if (floorInput) floorInput.value = room.floor;
+            if (statusSelect) statusSelect.value = room.status;
+
+            const modalEl = document.getElementById('uuRoomFormModal');
+            if (modalEl && window.bootstrap) {
+              window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            }
+          });
+        });
 
         adminRoomsTbody.querySelectorAll('[data-toggle-maint]').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -394,19 +489,43 @@
 
     const roomForm = document.getElementById('uuRoomModalForm');
     if (roomForm) {
+      const addRoomTrigger = document.querySelector('[data-bs-target="#uuRoomFormModal"]');
+      if (addRoomTrigger) {
+        addRoomTrigger.addEventListener('click', function () {
+          roomForm.classList.remove('was-validated');
+          roomForm.reset();
+        });
+      }
+
+      const modalCatSelect = document.getElementById('modalRoomCategory');
+      const modalPriceInput = document.getElementById('modalRoomPrice');
+      function resolveCatKey(raw) {
+        const lower = String(raw || '').toLowerCase();
+        return lower.indexOf('suite') !== -1 ? 'suite' : lower.indexOf('deluxe') !== -1 ? 'deluxe' : 'standard';
+      }
+
+      if (modalCatSelect && modalPriceInput) {
+        modalCatSelect.addEventListener('change', function () {
+          if (!modalCatSelect.value) return;
+          const key = resolveCatKey(modalCatSelect.value);
+          const cat = store.CATEGORIES[key];
+          if (cat) modalPriceInput.value = String(cat.ratePerNight);
+        });
+      }
+
       roomForm.addEventListener('submit', function (e) {
         e.preventDefault();
         roomForm.classList.add('was-validated');
         if (!roomForm.checkValidity()) {
-          window.uuShowToast('Validation Notice', 'Please complete the room number and category fields.');
+          window.uuShowToast('Validation Notice', 'Please complete the room number, category, and nightly tariff fields.');
           return;
         }
 
         const roomNo = document.getElementById('modalRoomNumber').value.trim();
-        const rawCat = document.getElementById('modalRoomCategory').value.toLowerCase();
-        const catKey = rawCat.indexOf('suite') !== -1 ? 'suite' : rawCat.indexOf('deluxe') !== -1 ? 'deluxe' : 'standard';
+        const catKey = resolveCatKey(document.getElementById('modalRoomCategory').value);
         const floor = document.getElementById('modalRoomFloor').value.trim() || 'Main Wing';
         const status = document.getElementById('modalRoomStatus').value || 'Available';
+        const nextPrice = modalPriceInput ? Number(modalPriceInput.value) : NaN;
 
         store.upsertRoom({
           roomNo: roomNo,
@@ -415,11 +534,17 @@
           status: status
         });
 
+        if (!Number.isNaN(nextPrice) && nextPrice > 0) {
+          store.updateCategoryPricing(catKey, nextPrice);
+        }
+
         const modalEl = document.getElementById('uuRoomFormModal');
         if (modalEl && window.bootstrap) {
           window.bootstrap.Modal.getOrCreateInstance(modalEl).hide();
         }
-        window.uuShowToast('Room Saved', 'Room ' + roomNo + ' saved to live inventory.');
+        const catName = (store.CATEGORIES[catKey] && store.CATEGORIES[catKey].name) || catKey;
+        const rateLabel = store.CATEGORIES[catKey] ? ' (' + store.formatINR(store.CATEGORIES[catKey].ratePerNight) + '/night)' : '';
+        window.uuShowToast('Room & Price Saved', 'Room ' + roomNo + ' (' + catName + ')' + rateLabel + ' saved to live inventory.');
         roomForm.classList.remove('was-validated');
         roomForm.reset();
         renderAll();

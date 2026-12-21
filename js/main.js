@@ -362,7 +362,31 @@
     });
   }
 
+  function syncRoomCatalogPrices() {
+    const store = window.UUHotelStore;
+    if (!store || !store.CATEGORIES) return;
+
+    Object.keys(store.CATEGORIES).forEach(function (key) {
+      const cat = store.CATEGORIES[key];
+      const formatted = store.formatINR(cat.ratePerNight);
+      if (window.UU_ROOMS && window.UU_ROOMS[key]) {
+        window.UU_ROOMS[key].pricePlaceholder = formatted + ' / night';
+        window.UU_ROOMS[key].sampleEstimate = formatted + ' / night';
+      }
+      document.querySelectorAll('[data-uu-price="' + key + '"]').forEach(function (el) {
+        el.textContent = formatted;
+      });
+      document.querySelectorAll('[data-uu-extra-bed-price="' + key + '"]').forEach(function (el) {
+        el.textContent =
+          store.formatINR(cat.extraBedRate) + ' / night (Max ' + cat.maxExtraBedsPerRoom + ')';
+      });
+    });
+  }
+
+  window.uuSyncRoomPrices = syncRoomCatalogPrices;
+
   document.addEventListener('DOMContentLoaded', function () {
+    syncRoomCatalogPrices();
     initStickyNavbar();
     initRoomModal();
     initRoomsFilter();

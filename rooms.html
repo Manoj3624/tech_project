@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -70,7 +70,7 @@
               <div class="uu-room-body">
                 <div class="d-flex justify-content-between align-items-baseline mb-1">
                   <h2 class="h4 mb-0">Standard Room</h2>
-                  <span class="uu-price-tag tabular-nums">â‚¹ 3,200</span>
+                  <span class="uu-price-tag tabular-nums" data-uu-price="standard">&#8377; 3,200</span>
                 </div>
                 <div class="uu-meta-line">
                   <span>Up to 2 Guests</span>
@@ -104,7 +104,7 @@
               <div class="uu-room-body">
                 <div class="d-flex justify-content-between align-items-baseline mb-1">
                   <h2 class="h4 mb-0">Deluxe Room</h2>
-                  <span class="uu-price-tag tabular-nums">â‚¹ 4,800</span>
+                  <span class="uu-price-tag tabular-nums" data-uu-price="deluxe">&#8377; 4,800</span>
                 </div>
                 <div class="uu-meta-line">
                   <span>Up to 3 Guests</span>
@@ -138,7 +138,7 @@
               <div class="uu-room-body">
                 <div class="d-flex justify-content-between align-items-baseline mb-1">
                   <h2 class="h4 mb-0">Suite Room</h2>
-                  <span class="uu-price-tag tabular-nums">â‚¹ 7,500</span>
+                  <span class="uu-price-tag tabular-nums" data-uu-price="suite">&#8377; 7,500</span>
                 </div>
                 <div class="uu-meta-line">
                   <span>Up to 4 Guests</span>
@@ -206,15 +206,15 @@
                     </tr>
                     <tr>
                       <td class="fw-medium">Nightly Tariff</td>
-                      <td class="tabular-nums">â‚¹ 3,200</td>
-                      <td class="tabular-nums">â‚¹ 4,800</td>
-                      <td class="tabular-nums">â‚¹ 7,500</td>
+                      <td class="tabular-nums" data-uu-price="standard">&#8377; 3,200</td>
+                      <td class="tabular-nums" data-uu-price="deluxe">&#8377; 4,800</td>
+                      <td class="tabular-nums" data-uu-price="suite">&#8377; 7,500</td>
                     </tr>
                     <tr>
                       <td class="fw-medium">Extra Bed Rate</td>
-                      <td class="tabular-nums">â‚¹ 800 / night (Max 1)</td>
-                      <td class="tabular-nums">â‚¹ 1,000 / night (Max 1)</td>
-                      <td class="tabular-nums">â‚¹ 1,200 / night (Max 2)</td>
+                      <td class="tabular-nums" data-uu-extra-bed-price="standard">&#8377; 800 / night (Max 1)</td>
+                      <td class="tabular-nums" data-uu-extra-bed-price="deluxe">&#8377; 1,000 / night (Max 1)</td>
+                      <td class="tabular-nums" data-uu-extra-bed-price="suite">&#8377; 1,200 / night (Max 2)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -280,5 +280,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script defer src="js/main.js"></script>
+    <script defer src="js/hotel-store.js"></script>
   </body>
 </html>

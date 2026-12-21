@@ -321,6 +321,19 @@
     const qCoDate = getQueryParam('coDate');
     const qCoTime = getQueryParam('coTime');
 
+    if (roomSelect) {
+      const allRooms = store.getRooms();
+      Array.from(roomSelect.options).forEach(function (opt) {
+        const cat = store.CATEGORIES[opt.value];
+        if (!cat) return;
+        const count = allRooms.filter(function (r) {
+          return r.category === opt.value;
+        }).length;
+        opt.textContent =
+          cat.name + ' — ' + store.formatINR(cat.ratePerNight).replace(' ', '') + '/night (' + count + ' Rooms)';
+      });
+    }
+
     if (qRoom && roomSelect && store.CATEGORIES[qRoom]) roomSelect.value = qRoom;
     if (qRooms && roomCountSelect) roomCountSelect.value = qRooms;
     if (qCiDate && checkInInput) checkInInput.value = qCiDate;
