@@ -299,8 +299,10 @@
     const dirLink = document.getElementById('uuDirectionsLink');
     if (!btn || !box || !text) return;
 
-    const HOTEL_LAT = 13.3409;
-    const HOTEL_LNG = 74.7421;
+    const HOTEL_LAT = 14.9742;
+    const HOTEL_LNG = 75.3361;
+    const HOTEL_DESTINATION =
+      'Hotel Udupi Upahar, Bus Stand, Shivaganga Building, Lakshmeswar Road, opposite of ISSRTC, Savanur, Karnataka 581118';
 
     function toRad(deg) {
       return (deg * Math.PI) / 180;
@@ -344,7 +346,7 @@
               'https://www.google.com/maps/dir/?api=1&origin=' +
               encodeURIComponent(userLat.toFixed(5) + ',' + userLng.toFixed(5)) +
               '&destination=' +
-              HOTEL_LAT + ',' + HOTEL_LNG;
+              encodeURIComponent(HOTEL_DESTINATION);
           }
 
           btn.disabled = false;
@@ -353,7 +355,7 @@
         function () {
           btn.disabled = false;
           btn.innerHTML = '<i class="bi bi-geo"></i><span>Check Distance From Me</span>';
-          window.uuShowToast('Permission Needed', 'Please allow location access or use "Open Live Directions".');
+          window.uuShowToast('Permission Needed', 'Please allow location access or use "Open in Google Maps".');
         },
         { enableHighAccuracy: false, timeout: 8000 }
       );
